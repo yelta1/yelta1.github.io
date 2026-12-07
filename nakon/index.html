@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>💌 Новое уведомление для Након</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="hearts-bg"></div>
+
+  <!-- Экран 1: локскрин с уведомлением -->
+  <section class="screen lock active" id="lock">
+    <div class="clock">
+      <div class="date" id="date"></div>
+      <div class="time" id="time"></div>
+    </div>
+
+    <button class="notif" id="notif">
+      <div class="notif-head">
+        <span class="app-icon">💌</span>
+        <span class="app-name">LOVE SERVICE</span>
+        <span class="notif-time">сейчас</span>
+      </div>
+      <div class="notif-title">Важное уведомление для Након 🎀</div>
+      <div class="notif-text">Эльнур отправил тебе 1 признание и бесконечность «скучаю»</div>
+    </button>
+
+    <p class="hint">нажми на уведомление ✨</p>
+  </section>
+
+  <!-- Экран 2: конверт -->
+  <section class="screen" id="envelope-screen">
+    <div class="envelope" id="envelope">
+      <div class="env-back"></div>
+      <div class="letter-peek">💗</div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="seal">❤</div>
+    </div>
+    <p class="hint">открой конвертик 💌</p>
+  </section>
+
+  <!-- Экран 3: открытка -->
+  <section class="screen" id="card-screen">
+    <div class="card">
+      <div class="photo-wrap">
+        <img src="photo.jpg" alt="Эльнур" id="photo" onerror="this.parentElement.style.display='none'">
+        <span class="sticker s1">🎀</span>
+        <span class="sticker s2">💕</span>
+      </div>
+
+      <h1>Моя Након,</h1>
+      <p class="typed" id="typed"></p>
+
+      <div class="meter">
+        <div class="meter-label">Уровень скучания <span id="meter-val">0%</span></div>
+        <div class="meter-bar"><div class="meter-fill" id="meter-fill"></div></div>
+      </div>
+
+      <div class="buttons">
+        <button class="btn primary" id="miss-btn">Я тоже скучаю 🥺</button>
+        <button class="btn ghost" id="kiss-btn">Отправить чмок 💋</button>
+      </div>
+
+      <p class="counter" id="counter"></p>
+      <p class="sign">навсегда твой, Эльнур ♡</p>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
