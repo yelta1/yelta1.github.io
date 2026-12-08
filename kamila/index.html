@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kamila resto bar — меню</title>
+<meta name="description" content="Электронное меню Kamila resto bar. Соберите заказ и покажите его официанту.">
+<meta name="theme-color" content="#0f1532">
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <svg class="garland" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-10 6 Q 100 46 200 18 T 410 8" fill="none" stroke="url(#wire)" stroke-width="1.2"/>
+    <defs>
+      <linearGradient id="wire" x1="0" x2="1"><stop offset="0" stop-color="#d6b568" stop-opacity=".2"/><stop offset=".5" stop-color="#d6b568"/><stop offset="1" stop-color="#d6b568" stop-opacity=".2"/></linearGradient>
+      <radialGradient id="ball" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#fff3cf"/><stop offset=".35" stop-color="#e2c379"/><stop offset="1" stop-color="#8d6a26"/></radialGradient>
+      <radialGradient id="ballBlue" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#9fb0ff"/><stop offset=".4" stop-color="#3a4a9c"/><stop offset="1" stop-color="#121a45"/></radialGradient>
+    </defs>
+    <g class="bauble" style="--d:0s"><line x1="46" y1="20" x2="46" y2="44" stroke="#d6b568" stroke-width=".8"/><circle cx="46" cy="52" r="9" fill="url(#ball)"/><rect x="43" y="41" width="6" height="4" rx="1" fill="#b8954b"/></g>
+    <g class="bauble" style="--d:.8s"><line x1="112" y1="34" x2="112" y2="52" stroke="#d6b568" stroke-width=".8"/><circle cx="112" cy="59" r="7" fill="url(#ballBlue)" stroke="#d6b568" stroke-width=".6"/><rect x="109.5" y="49" width="5" height="3.5" rx="1" fill="#b8954b"/></g>
+    <g class="bauble" style="--d:.4s"><line x1="168" y1="24" x2="168" y2="62" stroke="#d6b568" stroke-width=".8"/><path d="M168 62 l3 7 7 1 -5 5 1.5 7 -6.5 -3.5 -6.5 3.5 1.5 -7 -5 -5 7 -1z" fill="url(#ball)"/></g>
+    <g class="bauble" style="--d:1.2s"><line x1="236" y1="16" x2="236" y2="34" stroke="#d6b568" stroke-width=".8"/><circle cx="236" cy="42" r="8" fill="url(#ball)"/><rect x="233" y="31" width="6" height="4" rx="1" fill="#b8954b"/></g>
+    <g class="bauble" style="--d:.2s"><line x1="296" y1="12" x2="296" y2="46" stroke="#d6b568" stroke-width=".8"/><circle cx="296" cy="53" r="6.5" fill="url(#ballBlue)" stroke="#d6b568" stroke-width=".6"/><rect x="293.5" y="44" width="5" height="3.5" rx="1" fill="#b8954b"/></g>
+    <g class="bauble" style="--d:1s"><line x1="356" y1="9" x2="356" y2="28" stroke="#d6b568" stroke-width=".8"/><circle cx="356" cy="37" r="9" fill="url(#ball)"/><rect x="353" y="25" width="6" height="4" rx="1" fill="#b8954b"/></g>
+  </svg>
+
+  <div class="lang" role="group" aria-label="Язык / Тіл">
+    <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+    <button type="button" data-lang="kz" aria-pressed="false">KZ</button>
+  </div>
+
+  <img class="logo" src="img/logo.png" alt="Kamila resto bar" width="180" height="262">
+  <p class="greeting ny-only" data-i18n="greeting"></p>
+  <p class="tagline" data-i18n="tagline"></p>
+</header>
+
+<nav class="bar" id="bar">
+  <div class="tabs" role="tablist"></div>
+  <div class="chips" id="chips"></div>
+</nav>
+
+<main id="menu" aria-live="polite">
+  <p class="loading">…</p>
+</main>
+
+<footer class="info">
+  <div class="ornament" aria-hidden="true"><span></span>✦<span></span></div>
+  <p><b data-i18n="hours"></b> <span data-k="hours"></span></p>
+  <p><span data-i18n="karaoke"></span> <span data-k="karaokeUntil"></span></p>
+  <p><span data-i18n="service"></span></p>
+  <p data-i18n="allergy"></p>
+  <p data-i18n="tenge"></p>
+  <p class="muted" data-i18n="photos"></p>
+</footer>
+
+<button class="cartbar" id="cartbar" type="button" hidden>
+  <span class="cartbar__count" id="cartCount">0</span>
+  <span class="cartbar__label" data-i18n="cart"></span>
+  <span class="cartbar__sum" id="cartSum"></span>
+</button>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet__backdrop" data-close></div>
+  <section class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet__grip" data-close></div>
+    <div class="sheet__head">
+      <h2 id="sheetTitle" data-i18n="yourOrder"></h2>
+      <button class="icon" type="button" data-close aria-label="Закрыть">✕</button>
+    </div>
+    <ul class="sheet__list" id="cartList"></ul>
+    <div class="totals" id="totals"></div>
+    <p class="hint" data-i18n="hint"></p>
+    <div class="sheet__actions">
+      <button class="btn btn--ghost" type="button" id="clearBtn" data-i18n="clear"></button>
+      <button class="btn btn--gold" type="button" id="waiterBtn" data-i18n="showWaiter"></button>
+    </div>
+  </section>
+</div>
+
+<div class="waiter" id="waiter" hidden role="dialog" aria-modal="true" aria-labelledby="waiterTitle">
+  <div class="waiter__inner">
+    <div class="waiter__head">
+      <img src="img/logo.png" alt="" width="44" height="64">
+      <div>
+        <h2 id="waiterTitle" data-i18n="yourOrder"></h2>
+        <p id="waiterTime"></p>
+      </div>
+    </div>
+    <ol class="waiter__list" id="waiterList"></ol>
+    <div class="waiter__totals" id="waiterTotals"></div>
+    <button class="btn btn--navy" type="button" id="waiterBack" data-i18n="back"></button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
