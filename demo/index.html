@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>НН Lounge &amp; Kitchen — Меню</title>
+<meta name="description" content="Электронное меню НН Lounge & Kitchen: кухня и бар, корзина заказа для официанта. Русский, қазақша, English.">
+<meta name="theme-color" content="#12110f">
+<meta property="og:title" content="НН Lounge & Kitchen — Меню">
+<meta property="og:description" content="Кухня и бар. Соберите заказ и покажите его официанту.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2312110f' stroke='%23c9a66b' stroke-width='2'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='24' fill='%23c9a66b' text-anchor='middle'%3EHH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#menu">К меню</a>
+
+<header class="top" id="top">
+  <div class="top__in">
+    <a class="mono" href="#" aria-label="НН Lounge & Kitchen — наверх"><span>НН</span></a>
+    <div class="langs" role="group" aria-label="Язык / Тіл / Language">
+      <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="kz">KZ</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+    <button type="button" class="icon-btn" id="searchBtn" aria-expanded="false" aria-controls="searchBox">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span class="sr" data-i18n="search"></span>
+    </button>
+  </div>
+  <div class="search" id="searchBox" hidden>
+    <label class="sr" for="q" data-i18n="search"></label>
+    <input id="q" type="search" autocomplete="off" enterkeyhint="search">
+    <button type="button" class="search__x" id="qClear" data-i18n-aria="close">✕</button>
+  </div>
+</header>
+
+<section class="hero" data-enter>
+  <div class="hero__img" id="heroImg"></div>
+  <div class="hero__txt">
+    <p class="hero__brand">НН · Lounge &amp; Kitchen</p>
+    <h1 class="hero__title" data-i18n="title">Меню</h1>
+    <p class="hero__line" data-i18n="heroLine"></p>
+  </div>
+</section>
+
+<nav class="nav" id="nav" aria-label="Разделы меню">
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="kitchen" data-i18n="kitchen"></button>
+    <button type="button" role="tab" data-tab="bar" data-i18n="bar"></button>
+  </div>
+  <div class="chips" id="chips"></div>
+</nav>
+
+<main id="menu" class="menu"></main>
+
+<footer class="foot">
+  <p class="foot__mono">НН</p>
+  <p data-i18n="serviceNote"></p>
+  <p class="foot__small" data-i18n="demo"></p>
+  <p class="foot__small" id="credits"></p>
+</footer>
+
+<button type="button" class="cartbar" id="cartBar" hidden>
+  <span class="cartbar__l"><span data-i18n="cart"></span> <b id="cartCount">0</b></span>
+  <span class="cartbar__r" id="cartSum"></span>
+</button>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+  <div class="sheet__head">
+    <h2 id="sheetTitle" data-i18n="cart"></h2>
+    <button type="button" class="icon-btn" id="sheetClose" data-i18n-aria="close">✕</button>
+  </div>
+  <div class="sheet__body">
+    <div id="cartList"></div>
+    <div id="cartEmpty" class="empty" hidden>
+      <p class="empty__t" data-i18n="empty"></p>
+      <p data-i18n="emptyHint"></p>
+    </div>
+    <div id="cartForm">
+      <div class="sums" id="sums"></div>
+      <label class="field"><span data-i18n="table"></span>
+        <input id="table" inputmode="numeric" maxlength="6" autocomplete="off">
+      </label>
+      <label class="field"><span data-i18n="comment"></span>
+        <textarea id="note" rows="2" maxlength="300"></textarea>
+      </label>
+    </div>
+  </div>
+  <div class="sheet__foot" id="sheetFoot">
+    <button type="button" class="btn btn--ghost" id="clearBtn" data-i18n="clear"></button>
+    <button type="button" class="btn btn--brass" id="showBtn" data-i18n="show"></button>
+  </div>
+</dialog>
+
+<div class="waiter" id="waiter" hidden role="dialog" aria-modal="true" aria-labelledby="wTitle">
+  <div class="waiter__in">
+    <div class="waiter__top">
+      <button type="button" class="btn btn--line" id="wBack">← Назад</button>
+      <span class="waiter__mono">НН</span>
+    </div>
+    <h2 id="wTitle" class="waiter__title">Заказ</h2>
+    <p class="waiter__table" id="wTable"></p>
+    <ol class="waiter__list" id="wList"></ol>
+    <p class="waiter__note" id="wNote" hidden></p>
+    <div class="waiter__sums" id="wSums"></div>
+    <p class="waiter__time" id="wTime"></p>
+    <button type="button" class="btn btn--dark" id="wDone">Заказ принят — очистить корзину</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="menu.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
